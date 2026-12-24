@@ -988,24 +988,9 @@
                     </button>
                 </div>
 
-                <!-- Discreet Audio Upload -->
-                <label class="mt-5 inline-flex items-center gap-2 text-[11px] tracking-wider uppercase text-cream/65 hover:text-gold-light transition cursor-pointer border border-cream/20 hover:border-gold/50 rounded-full px-3.5 py-1.5">
-                    <span>&#127925; Load MP3 of Nahanap Kita</span>
-                    <input type="file" accept="audio/*" class="hidden" onchange="handleMp3Upload(event)"/>
-                </label>
-
-<audio id="bgMusic" loop>
+<audio id="audioEl" loop preload="none">
     <source src="Nahanap Kita - Emiel Sol.mp3" type="audio/mpeg">
-</audio>
-
-<button onclick="document.getElementById('bgMusic').play()">
-    ▶ Play Music
-</button>
-
-<button onclick="document.getElementById('bgMusic').pause()">
-    ⏸ Pause Music
-</button>
-            </div>
+</audio>            </div>
 
             <!-- Sweet Dedication Note -->
             <p class="mt-6 text-center font-body text-sm text-cream/85 max-w-sm leading-relaxed italic">
