@@ -1200,7 +1200,7 @@
         // 6. SONG PLAYER — MP3 ONLY, USER CONTROLLED
         // =========================================================================
         let isSongPlaying = false;
-        let hasCustomMp3 = false;
+        let hasCustomMp3 = true;
         let currentMp3Url = null;
 
         const songAudio = document.getElementById("audioEl");
@@ -1236,28 +1236,27 @@
             updateMiniMusicBadge();
         }
 
-        async function startSong() {
-            const audio = document.getElementById("audioEl");
+       async function startSong() {
+    const audio = document.getElementById("audioEl");
 
-            if (!hasCustomMp3 || !audio || !audio.src) {
-                document.getElementById("songArtistLabel").textContent =
-                    "Please load your Nahanap Kita MP3 first";
-                updateSongUI(false);
-                return;
-            }
+    if (!audio) return;
 
-            try {
-                await audio.play();
-                updateSongUI(true);
-                document.getElementById("songArtistLabel").textContent =
-                    "Amiel Sol • Now Playing";
-            } catch (err) {
-                updateSongUI(false);
-                document.getElementById("songArtistLabel").textContent =
-                    "Couldn't play this file. Please choose a valid MP3.";
-                console.error("MP3 playback error:", err);
-            }
-        }
+    try {
+        await audio.play();
+        updateSongUI(true);
+
+        document.getElementById("songArtistLabel").textContent =
+            "Amiel Sol • Now Playing";
+    } catch (err) {
+        updateSongUI(false);
+
+        document.getElementById("songArtistLabel").textContent =
+            "Unable to play song. Check the MP3 file.";
+
+        console.error("MP3 playback error:", err);
+    }
+}
+ 
 
         function pauseSong() {
             const audio = document.getElementById("audioEl");
