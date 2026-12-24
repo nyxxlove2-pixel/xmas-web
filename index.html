@@ -994,7 +994,17 @@
                     <input type="file" accept="audio/*" class="hidden" onchange="handleMp3Upload(event)"/>
                 </label>
 
-<audio id="audioEl" loop preload="none"></audio>
+<audio id="bgMusic" loop>
+    <source src="Nahanap Kita - Emiel Sol.mp3" type="audio/mpeg">
+</audio>
+
+<button onclick="document.getElementById('bgMusic').play()">
+    ▶ Play Music
+</button>
+
+<button onclick="document.getElementById('bgMusic').pause()">
+    ⏸ Pause Music
+</button>
             </div>
 
             <!-- Sweet Dedication Note -->
