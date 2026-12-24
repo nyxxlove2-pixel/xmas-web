@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Merry Christmas, Love!</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Romantic Script, Refined Serif, Crisp Body, Handwritten Accent -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        crimson: {
+                            deep: '#4a040e',
+                            DEFAULT: '#5c0612',
+                            light: '#6e0817',
+                            accent: '#b91c2c',
+                            bright: '#d62839',
+                        },
+                        cream: {
+                            DEFAULT: '#fdf6ec',
+                            warm: '#faefe0',
+                            blush: '#f8e8ea',
+                        },
+                        gold: {
+                            DEFAULT: '#e6b85c',
+                            light: '#f5d78e',
+                            dark: '#b8892d',
+                        }
+                    },
+                    fontFamily: {
+                        script: ['"Great Vibes"', 'cursive'],
+                        serif: ['"Playfair Display"', 'serif'],
+                        body: ['"Quicksand"', 'sans-serif'],
+                        hand: ['"Caveat"', 'cursive'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base Theme */
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100%;
+            background: radial-gradient(circle at 50% 28%, #730a1a 0%, #5c0612 50%, #44030c 100%);
+            color: #fdf6ec;
+            font-family: 'Quicksand', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Subtle Ambient Sparkle Texture */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                radial-gradient(rgba(230, 184, 92, 0.08) 1px, transparent 1px),
+                radial-gradient(rgba(253, 246, 236, 0.05) 1px, transparent 1px);
+            background-size: 48px 48px, 32px 32px;
+            background-position: 0 0, 16px 16px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Page Transitions */
+        .view-section {
+            display: none;
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1), transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            width: 100%;
+        }
+        .view-section.active {
+            display: flex;
+        }
+        .view-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Animations */
+        @keyframes breathe {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-7px) scale(1.02); }
+        }
+        .animate-breathe {
+            animation: breathe 3.4s ease-in-out infinite;
+        }
+
+        @keyframes sway {
+            0%, 100% { transform: rotate(-1.6deg); }
+            50% { transform: rotate(1.6deg); }
+        }
+        .animate-sway {
+            transform-origin: top center;
+            animation: sway 4.5s ease-in-out infinite;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-8px); }
+            40% { transform: translateX(8px); }
+            60% { transform: translateX(-5px); }
+            80% { transform: translateX(5px); }
+        }
+        .animate-shake {
+            animation: shake 0.4s ease-in-out;
+        }
+
+        @keyframes spinVinyl {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .vinyl-spinning {
+            animation: spinVinyl 7s linear infinite;
+        }
+
+        @keyframes eqBounce {
+            0%, 100% { height: 6px; }
+            50% { height: 22px; }
+        }
+        .eq-bar-1 { animation: eqBounce 0.65s ease-in-out infinite; }
+        .eq-bar-2 { animation: eqBounce 0.5s ease-in-out infinite 0.15s; }
+        .eq-bar-3 { animation: eqBounce 0.72s ease-in-out infinite 0.25s; }
+        .eq-bar-4 { animation: eqBounce 0.58s ease-in-out infinite 0.1s; }
+
+        @keyframes sparklePop {
+            0% { transform: translate(-50%, -50%) scale(0.3); opacity: 1; }
+            100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.1); opacity: 0; }
+        }
+        .sparkle-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 999;
+            font-size: 16px;
+            animation: sparklePop 0.85s ease-out forwards;
+        }
+
+        /* Back Pill Button */
+        .back-pill {
+            background: linear-gradient(180deg, #fdf6ec 0%, #f5e6d2 100%);
+            color: #5c0612;
+            border: 1.5px solid #e6b85c;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+        .back-pill:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38), 0 0 14px rgba(230, 184, 92, 0.25);
+        }
+        .back-pill:active {
+            transform: translateY(0px) scale(0.97);
+        }
+
+        /* Hub Card Lift & Glow */
+        .hub-card {
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+        }
+        .hub-card:hover {
+            transform: translateY(-10px) scale(1.04);
+            filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.45)) drop-shadow(0 0 14px rgba(230, 184, 92, 0.28));
+        }
+
+        /* Flower Speech Note Card */
+        .flower-note {
+            background: linear-gradient(180deg, #fdf6ec 0%, #f8ece1 100%);
+            color: #5c0612;
+            border: 1.5px solid rgba(230, 184, 92, 0.55);
+            box-shadow: 0 8px 24px rgba(32, 2, 7, 0.35);
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+        }
+        .flower-note:hover, .flower-note.popped {
+            transform: scale(1.04) translateY(-3px);
+            box-shadow: 0 14px 30px rgba(32, 2, 7, 0.48), 0 0 18px rgba(230, 184, 92, 0.35);
+        }
+
+        /* Polaroid Frame */
+        .polaroid {
+            background: #ffffff;
+            padding: 8px 8px 26px 8px;
+            box-shadow: 0 12px 26px rgba(74, 4, 14, 0.24);
+            border: 1px solid rgba(92, 6, 18, 0.08);
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+            cursor: pointer;
+        }
+        .polaroid:hover {
+            transform: scale(1.05) rotate(0deg) !important;
+            z-index: 20;
+            box-shadow: 0 18px 34px rgba(74, 4, 14, 0.35);
+        }
+
+        /* Custom Range Input for Song Progress */
+        input[type="range"].song-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            background: rgba(253, 246, 236, 0.22);
+            height: 6px;
+            border-radius: 999px;
+            outline: none;
+            cursor: pointer;
+        }
+        input[type="range"].song-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #e6b85c;
+            border: 2px solid #fdf6ec;
+            box-shadow: 0 0 8px rgba(230, 184, 92, 0.7);
+            cursor: pointer;
+        }
+
+        /* Passcode Numpad Key */
+        .num-key {
+            background: rgba(253, 246, 236, 0.1);
+            border: 1px solid rgba(230, 184, 92, 0.35);
+            color: #fdf6ec;
+            transition: background 0.15s ease, transform 0.12s ease;
+        }
+        .num-key:hover {
+            background: rgba(230, 184, 92, 0.22);
+        }
+        .num-key:active {
+            transform: scale(0.92);
+            background: rgba(230, 184, 92, 0.38);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #4a040e;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e6b85c;
+            border-radius: 999px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Snowfall Canvas -->
+    <canvas id="snowCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-[2]"></canvas>
+
+    <!-- Subtle Floating Music Pill (shown on views other than Song view once music is playing) -->
+    <button id="miniMusicBadge" onclick="navigateTo('song')" class="hidden fixed top-4 right-4 z-40 items-center gap-2 px-3 py-1.5 rounded-full bg-cream/10 backdrop-blur-md border border-gold/40 text-cream text-xs font-medium shadow-lg hover:bg-cream/20 transition">
+        <span class="flex items-end gap-[2px] h-3">
+            <span class="w-[2.5px] bg-gold rounded-full eq-bar-1"></span>
+            <span class="w-[2.5px] bg-gold rounded-full eq-bar-2"></span>
+            <span class="w-[2.5px] bg-gold rounded-full eq-bar-3"></span>
+        </span>
+        <span class="hidden sm:inline">Nahanap Kita</span>
+    </button>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: WELCOME / LOCK SCREEN (ref 1000123769.jpg)                    -->
+    <!-- ===================================================================== -->
+    <section id="view-welcome" class="view-section active visible flex-col items-center justify-center px-4 py-16 overflow-hidden">
+        <!-- Top Hanging Ornaments Garland -->
+        <div class="fixed top-0 left-0 right-0 z-[5] pointer-events-none overflow-hidden">
+            <svg class="w-full h-28 sm:h-32" viewBox="0 0 1200 130" preserveAspectRatio="xMidYMin slice">
+                <!-- Garland String -->
+                <path d="M-10,12 Q150,42 300,14 T600,16 T900,14 T1210,12" fill="none" stroke="#e6b85c" stroke-width="2" opacity="0.8"/>
+                <!-- Ornaments hanging across -->
+                <!-- Gold Bauble -->
+                <g class="animate-sway">
+                    <line x1="90" y1="22" x2="90" y2="62" stroke="#e6b85c" stroke-width="1.2"/>
+                    <rect x="85" y="60" width="10" height="5" rx="1" fill="#e6b85c"/>
+                    <circle cx="90" cy="78" r="15" fill="url(#goldBall)"/>
+                </g>
+                <!-- Mini Tree -->
+                <g>
+                    <line x1="210" y1="24" x2="210" y2="54" stroke="#e6b85c" stroke-width="1.2"/>
+                    <polygon points="210,50 194,76 226,76" fill="#2d6a4f"/>
+                    <polygon points="210,62 190,88 230,88" fill="#1e5631"/>
+                    <circle cx="210" cy="49" r="3" fill="#f5d78e"/>
+                    <circle cx="204" cy="72" r="2" fill="#e6b85c"/>
+                    <circle cx="218" cy="80" r="2" fill="#b91c2c"/>
+                </g>
+                <!-- Red Striped Ornament -->
+                <g class="animate-sway" style="animation-delay:0.8s">
+                    <line x1="340" y1="16" x2="340" y2="50" stroke="#e6b85c" stroke-width="1.2"/>
+                    <rect x="335" y="48" width="10" height="4" rx="1" fill="#e6b85c"/>
+                    <circle cx="340" cy="66" r="14" fill="#b91c2c"/>
+                    <path d="M328,61 Q340,66 352,61 M327,70 Q340,75 353,70" fill="none" stroke="#fdf6ec" stroke-width="1.8" opacity="0.7"/>
+                </g>
+                <!-- Cream Star -->
+                <g>
+                    <line x1="470" y1="22" x2="470" y2="66" stroke="#e6b85c" stroke-width="1.2"/>
+                    <path d="M470,56 L474,66 L485,66 L476,72 L479,83 L470,76 L461,83 L464,72 L455,66 L466,66 Z" fill="#f5d78e"/>
+                </g>
+                <!-- Center Bell -->
+                <g class="animate-sway" style="animation-delay:0.4s">
+                    <line x1="600" y1="16" x2="600" y2="48" stroke="#e6b85c" stroke-width="1.2"/>
+                    <path d="M585,78 Q585,54 600,52 Q615,54 615,78 L620,82 L580,82 Z" fill="url(#goldBall)"/>
+                    <circle cx="600" cy="84" r="4" fill="#b8892d"/>
+                </g>
+                <!-- Cream Snowflake -->
+                <g>
+                    <line x1="730" y1="22" x2="730" y2="60" stroke="#e6b85c" stroke-width="1.2"/>
+                    <path d="M730,52 L730,80 M716,66 L744,66 M720,56 L740,76 M740,56 L720,76" stroke="#fdf6ec" stroke-width="2" stroke-linecap="round"/>
+                </g>
+                <!-- Gold Bauble -->
+                <g class="animate-sway" style="animation-delay:1.1s">
+                    <line x1="860" y1="16" x2="860" y2="54" stroke="#e6b85c" stroke-width="1.2"/>
+                    <rect x="855" y="52" width="10" height="5" rx="1" fill="#e6b85c"/>
+                    <circle cx="860" cy="70" r="14" fill="url(#goldBall)"/>
+                </g>
+                <!-- Red Ornament -->
+                <g>
+                    <line x1="990" y1="24" x2="990" y2="64" stroke="#e6b85c" stroke-width="1.2"/>
+                    <rect x="985" y="62" width="10" height="5" rx="1" fill="#e6b85c"/>
+                    <circle cx="990" cy="80" r="15" fill="#b91c2c"/>
+                    <circle cx="984" cy="74" r="3" fill="#fdf6ec" opacity="0.35"/>
+                </g>
+                <!-- Mini Tree Right -->
+                <g class="animate-sway" style="animation-delay:0.6s">
+                    <line x1="1110" y1="20" x2="1110" y2="50" stroke="#e6b85c" stroke-width="1.2"/>
+                    <polygon points="1110,46 1094,72 1126,72" fill="#2d6a4f"/>
+                    <polygon points="1110,58 1090,84 1130,84" fill="#1e5631"/>
+                    <circle cx="1110" cy="45" r="3" fill="#f5d78e"/>
+                    <circle cx="1102" cy="70" r="2" fill="#b91c2c"/>
+                </g>
+                <defs>
+                    <radialGradient id="goldBall" cx="35%" cy="30%" r="65%">
+                        <stop offset="0%" stop-color="#fff0bd"/>
+                        <stop offset="55%" stop-color="#e6b85c"/>
+                        <stop offset="100%" stop-color="#a67822"/>
+                    </radialGradient>
+                </defs>
+            </svg>
+        </div>
+
+        <!-- Center Content -->
+        <div class="relative z-10 text-center max-w-md mx-auto flex flex-col items-center">
+            <h1 class="font-script text-5xl sm:text-6xl md:text-7xl text-cream tracking-wide drop-shadow-[0_4px_14px_rgba(0,0,0,0.45)] mb-6 sm:mb-8 leading-tight">
+                merry christmas, <span class="text-gold-light">lover!</span>
+            </h1>
+
+            <!-- Interactive Wax-Sealed Cream Envelope -->
+            <button onclick="openPasscodeModal(event)" aria-label="Tap to unlock" class="group relative animate-breathe focus:outline-none cursor-pointer my-2">
+                <div class="absolute -inset-6 rounded-full bg-gold/15 blur-2xl opacity-60 group-hover:opacity-100 transition duration-500"></div>
+                <svg class="w-56 sm:w-64 md:w-72 h-auto drop-shadow-[0_22px_34px_rgba(0,0,0,0.55)] transition-transform duration-300 group-hover:scale-105" viewBox="0 0 260 175">
+                    <!-- Envelope Body -->
+                    <rect x="8" y="10" width="244" height="154" rx="8" fill="#fdf6ec" stroke="#e6d3bd" stroke-width="2"/>
+                    <!-- Inner Shading -->
+                    <polygon points="8,164 130,86 252,164" fill="#f3e5d2"/>
+                    <polygon points="8,10 130,96 8,164" fill="#f8ede0"/>
+                    <polygon points="252,10 130,96 252,164" fill="#efe0cb"/>
+                    <!-- Top Flap -->
+                    <polygon points="8,10 130,104 252,10" fill="#fffaf3" stroke="#e5d0b8" stroke-width="1.5"/>
+                    <!-- Delicate Gold Foil Line -->
+                    <path d="M18,16 L130,98 L242,16" fill="none" stroke="#e6b85c" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.7"/>
+                    <!-- Dried Sprig Tucked Under Seal -->
+                    <path d="M130,95 C144,74 156,64 166,54" fill="none" stroke="#b8892d" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="152" cy="68" r="3" fill="#e6b85c"/>
+                    <circle cx="160" cy="60" r="2.8" fill="#f5d78e"/>
+                    <circle cx="145" cy="76" r="2.5" fill="#e6b85c"/>
+                    <!-- Glossy Red Wax Seal -->
+                    <circle cx="130" cy="96" r="22" fill="#991020"/>
+                    <circle cx="130" cy="96" r="18" fill="#b91c2c" stroke="#d62839" stroke-width="1.5"/>
+                    <!-- Tiny Heart Stamp inside Seal -->
+                    <path d="M130,103 C130,103 121,97 121,91.5 C121,88.5 123.5,86.5 126,86.5 C128,86.5 129.5,87.8 130,89 C130.5,87.8 132,86.5 134,86.5 C136.5,86.5 139,88.5 139,91.5 C139,97 130,103 130,103 Z" fill="#800c19"/>
+                    <ellipse cx="122" cy="86" rx="5" ry="2.2" transform="rotate(-32 122 86)" fill="#ffffff" opacity="0.32"/>
+                </svg>
+
+                <p class="mt-4 font-body text-sm sm:text-base tracking-[0.22em] uppercase text-cream/85 group-hover:text-gold-light transition">
+                    tap to unlock
+                </p>
+            </button>
+        </div>
+
+        <!-- Bottom-Left Wrapped Christmas Gift Boxes -->
+        <div class="fixed bottom-0 left-2 sm:left-6 z-[4] pointer-events-none opacity-95">
+            <svg class="w-32 sm:w-44 md:w-52 h-auto" viewBox="0 0 180 120">
+                <!-- Back Gift (Green & Gold) -->
+                <rect x="64" y="42" width="58" height="72" rx="3" fill="#1e5631"/>
+                <rect x="88" y="42" width="10" height="72" fill="#e6b85c"/>
+                <rect x="60" y="34" width="66" height="14" rx="2" fill="#2d6a4f"/>
+                <rect x="88" y="34" width="10" height="14" fill="#f5d78e"/>
+                <path d="M93,34 C80,18 68,26 84,34 M93,34 C106,18 118,26 102,34" fill="#e6b85c"/>
+                <!-- Front Left Gift (Cream & Red) -->
+                <rect x="14" y="60" width="62" height="56" rx="3" fill="#fdf6ec"/>
+                <rect x="40" y="60" width="10" height="56" fill="#b91c2c"/>
+                <rect x="10" y="52" width="70" height="12" rx="2" fill="#f5e6d2"/>
+                <rect x="40" y="52" width="10" height="12" fill="#d62839"/>
+                <path d="M45,52 C32,36 22,46 37,52 M45,52 C58,36 68,46 53,52" fill="#b91c2c"/>
+                <!-- Small Front Gift (Red & Gold) -->
+                <rect x="106" y="76" width="46" height="40" rx="3" fill="#b91c2c"/>
+                <rect x="125" y="76" width="8" height="40" fill="#e6b85c"/>
+                <rect x="103" y="70" width="52" height="10" rx="2" fill="#d62839"/>
+                <rect x="125" y="70" width="8" height="10" fill="#f5d78e"/>
+            </svg>
+        </div>
+
+        <!-- Bottom-Right Decorated Mini Christmas Tree -->
+        <div class="fixed bottom-0 right-1 sm:right-6 z-[4] pointer-events-none opacity-95">
+            <svg class="w-32 sm:w-44 md:w-52 h-auto" viewBox="0 0 170 200">
+                <!-- Trunk -->
+                <rect x="74" y="168" width="22" height="28" rx="2" fill="#5c3a21"/>
+                <!-- Tree Layers -->
+                <polygon points="85,112 22,172 148,172" fill="#174527"/>
+                <polygon points="85,78 34,132 136,132" fill="#1e5631"/>
+                <polygon points="85,44 48,94 122,94" fill="#2d6a4f"/>
+                <!-- Gold Star on Top -->
+                <path d="M85,18 L90,32 L105,32 L93,40 L97,54 L85,45 L73,54 L77,40 L65,32 L80,32 Z" fill="#f5d78e"/>
+                <!-- Tinsel Curves -->
+                <path d="M58,84 Q85,96 112,84 M44,122 Q85,138 126,122 M32,160 Q85,178 138,160" fill="none" stroke="#e6b85c" stroke-width="2" opacity="0.8"/>
+                <!-- Ornaments -->
+                <circle cx="72" cy="74" r="4.5" fill="#b91c2c"/>
+                <circle cx="98" cy="82" r="4" fill="#f5d78e"/>
+                <circle cx="62" cy="112" r="5" fill="#fdf6ec"/>
+                <circle cx="88" cy="108" r="4.5" fill="#b91c2c"/>
+                <circle cx="110" cy="118" r="4.5" fill="#e6b85c"/>
+                <circle cx="52" cy="154" r="5" fill="#f5d78e"/>
+                <circle cx="78" cy="148" r="5" fill="#b91c2c"/>
+                <circle cx="105" cy="152" r="5" fill="#fdf6ec"/>
+                <circle cx="122" cy="160" r="4" fill="#b91c2c"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PASSCODE MODAL OVERLAY (Strictly 053026)                              -->
+    <!-- ===================================================================== -->
+    <div id="passcodeModal" class="hidden fixed inset-0 z-50 bg-crimson-deep/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div id="passcodeCard" class="w-full max-w-xs bg-crimson-deep/95 border border-gold/45 rounded-3xl p-6 shadow-[0_24px_60px_rgba(0,0,0,0.65)] text-center relative">
+            <button onclick="closePasscodeModal()" class="absolute top-4 right-4 text-cream/60 hover:text-cream text-xl leading-none w-8 h-8 rounded-full flex items-center justify-center" aria-label="Close">
+                &times;
+            </button>
+
+            <p class="font-script text-3xl text-gold-light mb-1">For my love</p>
+            <p class="text-xs tracking-[0.18em] uppercase text-cream/75 mb-5">Enter our passcode</p>
+
+            <!-- 6 Digit Dots Display -->
+            <div id="pinDots" class="flex items-center justify-center gap-3 mb-3">
+                <span class="pin-dot w-3.5 h-3.5 rounded-full border border-gold/70 transition-all duration-200"></span>
+                <span class="pin-dot w-3.5 h-3.5 rounded-full border border-gold/70 transition-all duration-200"></span>
+                <span class="pin-dot w-3.5 h-3.5 rounded-full border border-gold/70 transition-all duration-200"></span>
+                <span class="pin-dot w-3.5 h-3.5 rounded-full border border-gold/70 transition-all duration-200"></span>
+                <span class="pin-dot w-3.5 h-3.5 rounded-full border border-gold/70 transition-all duration-200"></span>
+                <span class="pin-dot w-3.5 h-3.5 rounded-full border border-gold/70 transition-all duration-200"></span>
+            </div>
+
+            <p id="passcodeError" class="text-xs text-gold-light min-h-[18px] mb-4 opacity-0 transition-opacity duration-200">
+                Hint: our monthsary date (MMDDYY)
+            </p>
+
+            <!-- On-Screen Numpad -->
+            <div class="grid grid-cols-3 gap-2.5 max-w-[240px] mx-auto">
+                <button onclick="pressDigit('1')" class="num-key h-12 rounded-2xl font-serif text-xl">1</button>
+                <button onclick="pressDigit('2')" class="num-key h-12 rounded-2xl font-serif text-xl">2</button>
+                <button onclick="pressDigit('3')" class="num-key h-12 rounded-2xl font-serif text-xl">3</button>
+                <button onclick="pressDigit('4')" class="num-key h-12 rounded-2xl font-serif text-xl">4</button>
+                <button onclick="pressDigit('5')" class="num-key h-12 rounded-2xl font-serif text-xl">5</button>
+                <button onclick="pressDigit('6')" class="num-key h-12 rounded-2xl font-serif text-xl">6</button>
+                <button onclick="pressDigit('7')" class="num-key h-12 rounded-2xl font-serif text-xl">7</button>
+                <button onclick="pressDigit('8')" class="num-key h-12 rounded-2xl font-serif text-xl">8</button>
+                <button onclick="pressDigit('9')" class="num-key h-12 rounded-2xl font-serif text-xl">9</button>
+                <button onclick="clearPin()" class="num-key h-12 rounded-2xl text-xs uppercase tracking-wider text-cream/80">CLR</button>
+                <button onclick="pressDigit('0')" class="num-key h-12 rounded-2xl font-serif text-xl">0</button>
+                <button onclick="backspacePin()" class="num-key h-12 rounded-2xl text-base text-cream/85">&larr;</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: "For you" MENU HUB (ref 1000123770.jpg)                       -->
+    <!-- ===================================================================== -->
+    <section id="view-hub" class="view-section flex-col items-center justify-center px-5 py-16">
+        <!-- Top-Left Hanging Stockings Garland -->
+        <div class="fixed top-0 left-0 z-[5] pointer-events-none">
+            <svg class="w-40 sm:w-56 h-auto" viewBox="0 0 220 110">
+                <path d="M-10,16 Q95,46 210,8" fill="none" stroke="#e6b85c" stroke-width="2.5"/>
+                <!-- Stocking 1 (Red) -->
+                <g transform="translate(26,22) rotate(12)">
+                    <rect x="0" y="0" width="22" height="9" rx="3" fill="#fdf6ec"/>
+                    <path d="M2,9 L20,9 L20,32 Q20,44 30,44 Q38,44 38,52 Q38,59 26,59 L6,59 Q2,59 2,50 Z" fill="#b91c2c"/>
+                    <circle cx="11" cy="24" r="3" fill="#f5d78e"/>
+                </g>
+                <!-- Stocking 2 (Cream) -->
+                <g transform="translate(82,28) rotate(5)">
+                    <rect x="0" y="0" width="22" height="9" rx="3" fill="#b91c2c"/>
+                    <path d="M2,9 L20,9 L20,32 Q20,44 30,44 Q38,44 38,52 Q38,59 26,59 L6,59 Q2,59 2,50 Z" fill="#fdf6ec"/>
+                    <polygon points="11,22 7,32 15,32" fill="#2d6a4f"/>
+                </g>
+                <!-- Stocking 3 (Green) -->
+                <g transform="translate(138,20) rotate(-6)">
+                    <rect x="0" y="0" width="22" height="9" rx="3" fill="#fdf6ec"/>
+                    <path d="M2,9 L20,9 L20,32 Q20,44 30,44 Q38,44 38,52 Q38,59 26,59 L6,59 Q2,59 2,50 Z" fill="#2d6a4f"/>
+                    <circle cx="11" cy="26" r="3" fill="#e6b85c"/>
+                </g>
+            </svg>
+        </div>
+
+        <!-- Top-Right Hanging Stockings Garland -->
+        <div class="fixed top-0 right-0 z-[5] pointer-events-none transform scale-x-[-1]">
+            <svg class="w-40 sm:w-56 h-auto" viewBox="0 0 220 110">
+                <path d="M-10,16 Q95,46 210,8" fill="none" stroke="#e6b85c" stroke-width="2.5"/>
+                <g transform="translate(26,22) rotate(12)">
+                    <rect x="0" y="0" width="22" height="9" rx="3" fill="#fdf6ec"/>
+                    <path d="M2,9 L20,9 L20,32 Q20,44 30,44 Q38,44 38,52 Q38,59 26,59 L6,59 Q2,59 2,50 Z" fill="#b91c2c"/>
+                    <circle cx="11" cy="24" r="3" fill="#f5d78e"/>
+                </g>
+                <g transform="translate(82,28) rotate(5)">
+                    <rect x="0" y="0" width="22" height="9" rx="3" fill="#b91c2c"/>
+                    <path d="M2,9 L20,9 L20,32 Q20,44 30,44 Q38,44 38,52 Q38,59 26,59 L6,59 Q2,59 2,50 Z" fill="#fdf6ec"/>
+                    <polygon points="11,22 7,32 15,32" fill="#2d6a4f"/>
+                </g>
+                <g transform="translate(138,20) rotate(-6)">
+                    <rect x="0" y="0" width="22" height="9" rx="3" fill="#fdf6ec"/>
+                    <path d="M2,9 L20,9 L20,32 Q20,44 30,44 Q38,44 38,52 Q38,59 26,59 L6,59 Q2,59 2,50 Z" fill="#2d6a4f"/>
+                    <circle cx="11" cy="26" r="3" fill="#e6b85c"/>
+                </g>
+            </svg>
+        </div>
+
+        <div class="w-full max-w-4xl mx-auto text-center">
+            <h2 class="font-script text-6xl sm:text-7xl text-cream mb-10 sm:mb-14 drop-shadow-[0_4px_12px_rgba(0,0,0,0.4)]">
+                For you
+            </h2>
+
+            <!-- 3 Clickable Menu Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-10 sm:gap-8 items-end justify-items-center max-w-3xl mx-auto">
+
+                <!-- 1. LETTER CARD -->
+                <button onclick="navigateTo('letter')" class="hub-card group flex flex-col items-center focus:outline-none cursor-pointer">
+                    <div class="h-36 sm:h-40 flex items-center justify-center">
+                        <svg class="w-40 h-auto drop-shadow-[0_14px_22px_rgba(0,0,0,0.45)]" viewBox="0 0 180 128">
+                            <!-- Striped Airmail Border Envelope -->
+                            <rect x="8" y="10" width="164" height="108" rx="6" fill="#f8e8ea" stroke="#b91c2c" stroke-width="5" stroke-dasharray="14 8"/>
+                            <rect x="14" y="16" width="152" height="96" rx="4" fill="#fdf6ec"/>
+                            <!-- Flap lines -->
+                            <path d="M14,16 L90,74 L166,16" fill="#faefe0" stroke="#e3cdb4" stroke-width="2"/>
+                            <!-- Red Satin Ribbon Bow -->
+                            <path d="M90,62 C68,36 52,58 76,68 C62,76 58,92 68,94 C76,95 86,78 90,68 C94,78 104,95 112,94 C122,92 118,76 104,68 C128,58 112,36 90,62 Z" fill="#b91c2c"/>
+                            <!-- Wax Seal Center -->
+                            <circle cx="90" cy="66" r="10" fill="#8b0d1b" stroke="#d62839" stroke-width="1.5"/>
+                        </svg>
+                    </div>
+                    <span class="mt-4 font-serif text-xl sm:text-2xl text-cream group-hover:text-gold-light transition tracking-wide">
+                        Letter
+                    </span>
+                </button>
+
+                <!-- 2. FLOWER CARD -->
+                <button onclick="navigateTo('flowers')" class="hub-card group flex flex-col items-center focus:outline-none cursor-pointer">
+                    <div class="h-36 sm:h-40 flex items-center justify-center">
+                        <svg class="w-36 h-auto drop-shadow-[0_14px_22px_rgba(0,0,0,0.45)]" viewBox="0 0 160 175">
+                            <!-- Kraft Paper Wrap Back -->
+                            <polygon points="32,76 80,158 128,76 112,26 48,26" fill="#f3e6d3"/>
+                            <!-- Leaves -->
+                            <ellipse cx="48" cy="60" rx="18" ry="10" transform="rotate(-30 48 60)" fill="#2d6a4f"/>
+                            <ellipse cx="112" cy="60" rx="18" ry="10" transform="rotate(30 112 60)" fill="#2d6a4f"/>
+                            <ellipse cx="80" cy="44" rx="16" ry="11" fill="#1e5631"/>
+                            <!-- Roses Cluster -->
+                            <circle cx="62" cy="52" r="14" fill="#d62839"/>
+                            <circle cx="98" cy="52" r="14" fill="#b91c2c"/>
+                            <circle cx="80" cy="38" r="13" fill="#e63946"/>
+                            <circle cx="80" cy="64" r="16" fill="#b91c2c"/>
+                            <circle cx="56" cy="70" r="12" fill="#991020"/>
+                            <circle cx="104" cy="70" r="12" fill="#d62839"/>
+                            <!-- Blush Highlights -->
+                            <circle cx="77" cy="61" r="6" fill="#f8a5b1" opacity="0.5"/>
+                            <circle cx="60" cy="50" r="4" fill="#fdf6ec" opacity="0.35"/>
+                            <circle cx="95" cy="49" r="4" fill="#f8a5b1" opacity="0.4"/>
+                            <!-- Kraft Paper Front Cone -->
+                            <polygon points="28,74 80,164 132,74 80,104" fill="#e6cfa8" stroke="#cbb084" stroke-width="1.5"/>
+                            <!-- Red Bow -->
+                            <path d="M80,118 C62,106 54,122 72,124 C60,136 60,148 72,140 L80,126 L88,140 C100,148 100,136 88,124 C106,122 98,106 80,118 Z" fill="#b91c2c"/>
+                            <circle cx="80" cy="121" r="5.5" fill="#d62839"/>
+                        </svg>
+                    </div>
+                    <span class="mt-4 font-serif text-xl sm:text-2xl text-cream group-hover:text-gold-light transition tracking-wide">
+                        Flower
+                    </span>
+                </button>
+
+                <!-- 3. A SONG FOR YOU CARD -->
+                <button onclick="navigateTo('song')" class="hub-card group flex flex-col items-center focus:outline-none cursor-pointer">
+                    <div class="h-36 sm:h-40 flex items-center justify-center">
+                        <svg class="w-36 h-auto drop-shadow-[0_14px_22px_rgba(0,0,0,0.45)]" viewBox="0 0 160 160">
+                            <!-- White Die-Cut Sticker Outline -->
+                            <circle cx="80" cy="86" r="56" fill="#fdf6ec"/>
+                            <!-- Cute Cat Head -->
+                            <polygon points="44,68 48,36 74,56" fill="#d6d3d1"/>
+                            <polygon points="116,68 112,36 86,56" fill="#d6d3d1"/>
+                            <ellipse cx="80" cy="90" rx="44" ry="38" fill="#e7e5e4"/>
+                            <!-- Cat Face Details -->
+                            <circle cx="64" cy="88" r="6" fill="#292524"/>
+                            <circle cx="96" cy="88" r="6" fill="#292524"/>
+                            <circle cx="62" cy="86" r="2" fill="#ffffff"/>
+                            <circle cx="94" cy="86" r="2" fill="#ffffff"/>
+                            <ellipse cx="52" cy="96" rx="6" ry="3.5" fill="#f8b4bd" opacity="0.7"/>
+                            <ellipse cx="108" cy="96" rx="6" ry="3.5" fill="#f8b4bd" opacity="0.7"/>
+                            <polygon points="76,97 84,97 80,102" fill="#e07a86"/>
+                            <path d="M74,104 Q80,109 86,104" fill="none" stroke="#57534e" stroke-width="2" stroke-linecap="round"/>
+                            <!-- Festive Santa Hat -->
+                            <path d="M38,68 Q70,8 124,48 L116,62 Q78,52 44,72 Z" fill="#b91c2c"/>
+                            <rect x="34" y="60" width="84" height="16" rx="8" transform="rotate(-6 76 68)" fill="#fdf6ec"/>
+                            <circle cx="126" cy="48" r="9" fill="#fdf6ec"/>
+                            <!-- Tiny Red Scarf Collar -->
+                            <path d="M52,122 Q80,134 108,122" fill="none" stroke="#b91c2c" stroke-width="8" stroke-linecap="round"/>
+                            <circle cx="80" cy="127" r="6" fill="#2d6a4f"/>
+                            <!-- Floating Music Notes -->
+                            <text x="122" y="28" fill="#f5d78e" font-size="22" font-family="serif">&#9835;</text>
+                            <text x="18" y="42" fill="#f5d78e" font-size="18" font-family="serif">&#9834;</text>
+                        </svg>
+                    </div>
+                    <span class="mt-4 font-serif text-xl sm:text-2xl text-cream group-hover:text-gold-light transition tracking-wide">
+                        A song for you
+                    </span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 3: SEPARATE LETTER PAGE (ref 1000123768.jpg)                     -->
+    <!-- ===================================================================== -->
+    <section id="view-letter" class="view-section flex-col items-center justify-start px-4 py-10 sm:py-14">
+        <div class="w-full max-w-xl mx-auto">
+            <!-- Top Back Pill -->
+            <div class="mb-6 flex items-center justify-between">
+                <button onclick="navigateTo('hub')" class="back-pill px-5 py-2 rounded-full font-body font-bold text-xs tracking-[0.18em] uppercase inline-flex items-center gap-2 cursor-pointer">
+                    <span>&larr;</span> BACK
+                </button>
+                <span class="font-script text-2xl text-gold-light/90">merry christmas</span>
+            </div>
+
+            <!-- Cream/Blush Parchment Stationery Card with Scalloped Crimson Border -->
+            <div class="relative bg-cream rounded-[28px] p-3 sm:p-5 shadow-[0_24px_55px_rgba(0,0,0,0.5)]">
+                <!-- Decorative Scalloped Crimson Frame -->
+                <div class="relative border-[5px] border-crimson-accent rounded-[22px] px-5 sm:px-9 pt-12 pb-8 bg-gradient-to-b from-[#fffaf5] via-[#fdf6ec] to-[#f8e8ea]">
+                    <!-- Top Center Red Ribbon Bow -->
+                    <div class="absolute -top-7 left-1/2 -translate-x-1/2 pointer-events-none">
+                        <svg class="w-28 h-16 drop-shadow-md" viewBox="0 0 120 68">
+                            <path d="M60,30 C32,2 8,28 42,38 C22,46 18,62 30,62 C40,62 54,44 60,34 C66,44 80,62 90,62 C102,62 98,46 78,38 C112,28 88,2 60,30 Z" fill="#b91c2c"/>
+                            <circle cx="60" cy="31" r="7" fill="#8b0d1b"/>
+                        </svg>
+                    </div>
+
+                    <!-- Cute Red Gift Tag with Holly tucked on right margin -->
+                    <div class="hidden sm:flex absolute -right-6 top-1/2 -translate-y-1/2 rotate-6 flex-col items-center pointer-events-none">
+                        <div class="w-16 bg-cream border-2 border-crimson-accent rounded-md p-1.5 shadow-lg text-center">
+                            <svg class="w-8 h-4 mx-auto -mt-1 mb-1" viewBox="0 0 32 16">
+                                <ellipse cx="10" cy="8" rx="8" ry="4" transform="rotate(-15 10 8)" fill="#2d6a4f"/>
+                                <ellipse cx="22" cy="8" rx="8" ry="4" transform="rotate(15 22 8)" fill="#2d6a4f"/>
+                                <circle cx="16" cy="8" r="2.8" fill="#b91c2c"/>
+                            </svg>
+                            <div class="w-full h-11 bg-crimson-accent/15 rounded-sm flex items-center justify-center">
+                                <span class="text-crimson-accent text-lg">&hearts;</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Letter Content -->
+                    <div class="text-crimson-deep space-y-4 font-body text-[15px] sm:text-[16px] leading-[1.78]">
+                        <p class="font-serif font-semibold text-lg text-crimson">My Love,</p>
+
+                        <p class="indent-6">
+                            Merry Christmas, my love! As the holidays arrive, I find myself thinking about how lucky I am to have you by my side. This year has been filled with so many highs and lows, yet having you in my corner made every single moment worth it. You truly are the best gift I could ever ask for.
+                        </p>
+
+                        <p class="indent-6">
+                            I want to thank you from the bottom of my heart for your endless patience, warmth, and the way you always make me feel loved. Your laughter is my favorite sound, and even the simplest days turn into my happiest memories whenever I spend them with you. I never realized how much brighter life could be until you walked into it.
+                        </p>
+
+                        <p class="indent-6">
+                            As we welcome another year together, I promise to keep cherishing you and choosing you every single day. I am so excited for all the adventures, quiet nights, and milestones still waiting for us ahead. Merry Christmas to the person who holds my whole heart&mdash;I love you more than words could ever express.
+                        </p>
+
+                        <p class="text-right font-script text-3xl text-crimson-accent pt-2 pr-1">
+                            Forever yours &hearts;
+                        </p>
+                    </div>
+
+                    <!-- Handwritten "ho ho ho" & Scrapbook Polaroid Collage -->
+                    <div class="mt-8 pt-6 border-t border-dashed border-crimson-accent/30 relative">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-hand text-3xl sm:text-4xl font-bold text-crimson-accent -rotate-6 inline-block">
+                                ho ho ho
+                            </span>
+                            <span class="text-[11px] font-medium text-crimson/55 uppercase tracking-wider">
+                                tap any photo to add yours
+                            </span>
+                        </div>
+
+                        <!-- 3 Tilted Polaroid Frames -->
+                        <div class="grid grid-cols-3 gap-2 sm:gap-4 items-center pt-2 pb-4 relative">
+                            <!-- Polaroid 1 -->
+                            <div onclick="triggerPhotoUpload(0)" class="polaroid -rotate-6 relative group" title="Click to upload photo">
+                                <div class="aspect-square w-full overflow-hidden bg-cream-blush relative">
+                                    <img id="polaroid-img-0" src="" alt="Our memory 1" class="hidden w-full h-full object-cover"/>
+                                    <div id="polaroid-placeholder-0" class="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#f8e8ea] to-[#edd2d6] text-crimson/70">
+                                        <span class="text-2xl mb-1">&#128247;</span>
+                                        <span class="text-[10px] font-semibold tracking-wider uppercase">Photo 1</span>
+                                    </div>
+                                </div>
+                                <span class="font-hand text-xs text-crimson/80 block text-center mt-1.5 leading-none">us &hearts;</span>
+                            </div>
+
+                            <!-- Polaroid 2 (Center) -->
+                            <div onclick="triggerPhotoUpload(1)" class="polaroid rotate-2 -translate-y-2 relative z-10 group" title="Click to upload photo">
+                                <div class="aspect-square w-full overflow-hidden bg-cream-blush relative">
+                                    <img id="polaroid-img-1" src="" alt="Our memory 2" class="hidden w-full h-full object-cover"/>
+                                    <div id="polaroid-placeholder-1" class="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#faefe0] to-[#f2dec5] text-crimson/70">
+                                        <span class="text-2xl mb-1">&#10024;</span>
+                                        <span class="text-[10px] font-semibold tracking-wider uppercase">Photo 2</span>
+                                    </div>
+                                </div>
+                                <span class="font-hand text-xs text-crimson/80 block text-center mt-1.5 leading-none">my favorite</span>
+                            </div>
+
+                            <!-- Polaroid 3 -->
+                            <div onclick="triggerPhotoUpload(2)" class="polaroid rotate-6 relative group" title="Click to upload photo">
+                                <div class="aspect-square w-full overflow-hidden bg-cream-blush relative">
+                                    <img id="polaroid-img-2" src="" alt="Our memory 3" class="hidden w-full h-full object-cover"/>
+                                    <div id="polaroid-placeholder-2" class="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#f8e8ea] to-[#e6c6ca] text-crimson/70">
+                                        <span class="text-2xl mb-1">&#127876;</span>
+                                        <span class="text-[10px] font-semibold tracking-wider uppercase">Photo 3</span>
+                                    </div>
+                                </div>
+                                <span class="font-hand text-xs text-crimson/80 block text-center mt-1.5 leading-none">xmas 2026</span>
+                            </div>
+
+                            <!-- Cute Pink Bow Sticker -->
+                            <svg class="w-12 h-8 absolute -bottom-1 left-[28%] pointer-events-none drop-shadow-sm z-20" viewBox="0 0 60 36">
+                                <path d="M30,16 C16,2 4,16 20,20 C12,26 12,34 19,32 L30,20 L41,32 C48,34 48,26 40,20 C56,16 44,2 30,16 Z" fill="#f08090"/>
+                                <circle cx="30" cy="17" r="4" fill="#d65a6c"/>
+                            </svg>
+
+                            <!-- Tiny Rose Sticker -->
+                            <svg class="w-9 h-9 absolute -top-2 right-[24%] pointer-events-none drop-shadow-sm z-20 rotate-12" viewBox="0 0 36 36">
+                                <circle cx="18" cy="18" r="11" fill="#b91c2c"/>
+                                <circle cx="16" cy="16" r="5" fill="#d62839"/>
+                                <ellipse cx="10" cy="24" rx="5" ry="3" transform="rotate(-30 10 24)" fill="#2d6a4f"/>
+                                <ellipse cx="26" cy="24" rx="5" ry="3" transform="rotate(30 26 24)" fill="#2d6a4f"/>
+                            </svg>
+                        </div>
+
+                        <input type="file" id="polaroidFileInput" accept="image/*" class="hidden" onchange="handlePolaroidFileSelected(event)"/>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Back Pill -->
+            <div class="mt-8 text-center">
+                <button onclick="navigateTo('hub')" class="back-pill px-8 py-2.5 rounded-full font-body font-bold text-xs tracking-[0.2em] uppercase cursor-pointer">
+                    BACK
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 4: SEPARATE BOUQUET PAGE — "Flowers for you" (ref 1000123771.jpg)-->
+    <!-- ===================================================================== -->
+    <section id="view-flowers" class="view-section flex-col items-center justify-center px-4 py-14 sm:py-16 overflow-hidden">
+        <!-- Golden Ornament & Star Garland Top -->
+        <div class="fixed top-0 left-0 right-0 z-[5] pointer-events-none overflow-hidden">
+            <svg class="w-full h-24" viewBox="0 0 1200 100" preserveAspectRatio="xMidYMin slice">
+                <line x1="0" y1="8" x2="1200" y2="8" stroke="#e6b85c" stroke-width="1.5" opacity="0.6"/>
+                <!-- Repeated Golden Twinkles & Ornaments -->
+                <g fill="#f5d78e" opacity="0.85">
+                    <line x1="80" y1="8" x2="80" y2="48" stroke="#e6b85c" stroke-width="1"/>
+                    <circle cx="80" cy="54" r="7"/>
+                    <line x1="200" y1="8" x2="200" y2="34" stroke="#e6b85c" stroke-width="1"/>
+                    <path d="M200,28 L203,36 L211,36 L205,40 L207,48 L200,43 L193,48 L195,40 L189,36 L197,36 Z"/>
+                    <line x1="340" y1="8" x2="340" y2="56" stroke="#e6b85c" stroke-width="1"/>
+                    <circle cx="340" cy="64" r="9" fill="#b91c2c"/>
+                    <line x1="490" y1="8" x2="490" y2="38" stroke="#e6b85c" stroke-width="1"/>
+                    <circle cx="490" cy="42" r="5"/>
+                    <line x1="710" y1="8" x2="710" y2="38" stroke="#e6b85c" stroke-width="1"/>
+                    <circle cx="710" cy="42" r="5"/>
+                    <line x1="860" y1="8" x2="860" y2="56" stroke="#e6b85c" stroke-width="1"/>
+                    <circle cx="860" cy="64" r="9" fill="#b91c2c"/>
+                    <line x1="1000" y1="8" x2="1000" y2="34" stroke="#e6b85c" stroke-width="1"/>
+                    <path d="M1000,28 L1003,36 L1011,36 L1005,40 L1007,48 L1000,43 L993,48 L995,40 L989,36 L997,36 Z"/>
+                    <line x1="1120" y1="8" x2="1120" y2="48" stroke="#e6b85c" stroke-width="1"/>
+                    <circle cx="1120" cy="54" r="7"/>
+                </g>
+            </svg>
+        </div>
+
+        <div class="w-full max-w-5xl mx-auto flex flex-col items-center">
+            <!-- Desktop 3-Column Symmetrical Layout / Mobile Stacked -->
+            <div class="w-full grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr] gap-5 lg:gap-7 items-center">
+
+                <!-- LEFT 3 SPEECH NOTE CARDS -->
+                <div class="flex flex-col gap-4 lg:gap-8 order-2 lg:order-1">
+                    <div onclick="popNote(this, event)" class="flower-note rounded-2xl px-4 py-3 text-center text-xs sm:text-[13px] font-semibold leading-snug cursor-pointer">
+                        No matter how hard my day gets, you always make me smile.
+                    </div>
+                    <div onclick="popNote(this, event)" class="flower-note rounded-2xl px-4 py-3 text-center text-xs sm:text-[13px] font-semibold leading-snug cursor-pointer lg:-translate-x-3">
+                        Whatever comes our way, I hope we keep finding our way back to each other, because you're someone I never want to stop choosing.
+                    </div>
+                    <div onclick="popNote(this, event)" class="flower-note rounded-2xl px-4 py-3 text-center text-xs sm:text-[13px] font-semibold leading-snug cursor-pointer">
+                        Your love makes life feel more meaningful and beautiful.
+                    </div>
+                </div>
+
+                <!-- CENTER FRAMED RED ROSE BOUQUET CARD -->
+                <div class="order-1 lg:order-2 flex justify-center">
+                    <div class="w-[270px] sm:w-[300px] bg-crimson-accent/35 backdrop-blur-sm border-2 border-cream/85 rounded-3xl p-5 shadow-[0_24px_50px_rgba(0,0,0,0.48)] flex flex-col items-center">
+                        <!-- High-Detail SVG Red Rose Bouquet -->
+                        <svg class="w-56 sm:w-64 h-auto drop-shadow-[0_14px_20px_rgba(0,0,0,0.4)]" viewBox="0 0 220 260">
+                            <!-- Kraft Paper Wrap Back -->
+                            <polygon points="44,116 110,236 176,116 158,34 62,34" fill="#ecd5b0"/>
+                            <polygon points="62,34 110,22 158,34 142,88 78,88" fill="#dfc296"/>
+                            <!-- Foliage / Leaves -->
+                            <g fill="#1e5631">
+                                <ellipse cx="58" cy="96" rx="24" ry="11" transform="rotate(-38 58 96)"/>
+                                <ellipse cx="162" cy="96" rx="24" ry="11" transform="rotate(38 162 96)"/>
+                                <ellipse cx="110" cy="48" rx="14" ry="22"/>
+                                <ellipse cx="76" cy="64" rx="18" ry="10" transform="rotate(-25 76 64)"/>
+                                <ellipse cx="144" cy="64" rx="18" ry="10" transform="rotate(25 144 64)"/>
+                            </g>
+                            <g fill="#2d6a4f">
+                                <ellipse cx="66" cy="112" rx="18" ry="9" transform="rotate(-20 66 112)"/>
+                                <ellipse cx="154" cy="112" rx="18" ry="9" transform="rotate(20 154 112)"/>
+                            </g>
+                            <!-- Full Cluster of Crimson Red Roses -->
+                            <g>
+                                <!-- Outer Ring -->
+                                <circle cx="82" cy="76" r="19" fill="#991020"/>
+                                <circle cx="138" cy="76" r="19" fill="#991020"/>
+                                <circle cx="110" cy="64" r="20" fill="#b91c2c"/>
+                                <circle cx="64" cy="102" r="18" fill="#b91c2c"/>
+                                <circle cx="156" cy="102" r="18" fill="#b91c2c"/>
+                                <!-- Inner Ring -->
+                                <circle cx="92" cy="98" r="21" fill="#d62839"/>
+                                <circle cx="128" cy="98" r="21" fill="#c9182b"/>
+                                <circle cx="110" cy="116" r="20" fill="#b91c2c"/>
+                                <!-- Rose Swirl Centers -->
+                                <g fill="none" stroke="#6e0817" stroke-width="2" stroke-linecap="round" opacity="0.65">
+                                    <path d="M104,64 A6,6 0 1,1 116,64 A9,9 0 0,1 102,68"/>
+                                    <path d="M76,76 A6,6 0 1,1 88,76 A9,9 0 0,1 74,80"/>
+                                    <path d="M132,76 A6,6 0 1,1 144,76 A9,9 0 0,1 130,80"/>
+                                    <path d="M86,98 A6,6 0 1,1 98,98 A9,9 0 0,1 84,102"/>
+                                    <path d="M122,98 A6,6 0 1,1 134,98 A9,9 0 0,1 120,102"/>
+                                    <path d="M104,116 A6,6 0 1,1 116,116 A9,9 0 0,1 102,120"/>
+                                </g>
+                                <!-- Soft Petal Highlights -->
+                                <circle cx="88" cy="92" r="5" fill="#f8a5b1" opacity="0.45"/>
+                                <circle cx="124" cy="92" r="5" fill="#f8a5b1" opacity="0.4"/>
+                                <circle cx="106" cy="58" r="5" fill="#f8a5b1" opacity="0.45"/>
+                            </g>
+                            <!-- Kraft Paper Front Wrap -->
+                            <polygon points="36,114 110,248 184,114 110,152" fill="#e6cfa8" stroke="#c5a676" stroke-width="1.5"/>
+                            <polygon points="110,152 184,114 110,248" fill="#d9be92"/>
+                            <!-- Red Satin Ribbon & Bow -->
+                            <rect x="82" y="176" width="56" height="10" rx="3" fill="#b91c2c"/>
+                            <path d="M110,181 C86,162 72,184 98,187 C80,206 78,224 94,218 L110,192 L126,218 C142,224 140,206 122,187 C148,184 134,162 110,181 Z" fill="#b91c2c"/>
+                            <circle cx="110" cy="182" r="8" fill="#8b0d1b" stroke="#d62839" stroke-width="1.5"/>
+                        </svg>
+
+                        <h2 class="font-script text-4xl text-cream mt-2 tracking-wide">
+                            Flowers for you
+                        </h2>
+                    </div>
+                </div>
+
+                <!-- RIGHT 3 SPEECH NOTE CARDS -->
+                <div class="flex flex-col gap-4 lg:gap-8 order-3">
+                    <div onclick="popNote(this, event)" class="flower-note rounded-2xl px-4 py-3 text-center text-xs sm:text-[13px] font-semibold leading-snug cursor-pointer">
+                        The way you show how much you love me, the more I want to take good care of you.
+                    </div>
+                    <div onclick="popNote(this, event)" class="flower-note rounded-2xl px-4 py-3 text-center text-xs sm:text-[13px] font-semibold leading-snug cursor-pointer lg:translate-x-3">
+                        Even the smallest moments with you mean so much to me.
+                    </div>
+                    <div onclick="popNote(this, event)" class="flower-note rounded-2xl px-4 py-3 text-center text-xs sm:text-[13px] font-semibold leading-snug cursor-pointer">
+                        Your presence alone makes everything feel better even on calls or chats.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Centered Cream BACK Pill -->
+            <div class="mt-10">
+                <button onclick="navigateTo('hub')" class="back-pill px-9 py-2.5 rounded-full font-body font-bold text-xs tracking-[0.2em] uppercase cursor-pointer">
+                    BACK
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 5: SEPARATE SONG PAGE — "Nahanap Kita" by Amiel Sol              -->
+    <!-- ===================================================================== -->
+    <section id="view-song" class="view-section flex-col items-center justify-center px-4 py-14 sm:py-16">
+        <!-- Festive Lights Garland Top -->
+        <div class="fixed top-0 left-0 right-0 z-[5] pointer-events-none">
+            <svg class="w-full h-16" viewBox="0 0 1200 70" preserveAspectRatio="xMidYMin slice">
+                <path d="M0,16 Q150,42 300,16 T600,16 T900,16 T1200,16" fill="none" stroke="#e6b85c" stroke-width="1.5" opacity="0.65"/>
+                <circle cx="100" cy="27" r="5" fill="#f5d78e"/>
+                <circle cx="200" cy="27" r="5" fill="#fdf6ec"/>
+                <circle cx="300" cy="18" r="5" fill="#f5d78e"/>
+                <circle cx="450" cy="28" r="5" fill="#fdf6ec"/>
+                <circle cx="600" cy="18" r="5" fill="#f5d78e"/>
+                <circle cx="750" cy="28" r="5" fill="#fdf6ec"/>
+                <circle cx="900" cy="18" r="5" fill="#f5d78e"/>
+                <circle cx="1050" cy="28" r="5" fill="#fdf6ec"/>
+            </svg>
+        </div>
+
+        <div class="w-full max-w-md mx-auto flex flex-col items-center">
+            <p class="font-script text-4xl sm:text-5xl text-cream mb-6 text-center">
+                A song for you
+            </p>
+
+            <!-- Elegant Vinyl Player Card -->
+            <div class="w-full bg-crimson-deep/75 backdrop-blur-md border border-gold/40 rounded-[32px] p-7 sm:p-8 shadow-[0_24px_60px_rgba(0,0,0,0.55)] flex flex-col items-center">
+                <!-- Spinning Vinyl Disc -->
+                <div class="relative w-48 h-48 sm:w-52 sm:h-52 mb-6">
+                    <div id="vinylRecord" class="w-full h-full rounded-full bg-gradient-to-br from-[#242021] via-[#121011] to-[#2c2526] border-4 border-[#3a2f30] shadow-[0_14px_30px_rgba(0,0,0,0.65)] flex items-center justify-center relative">
+                        <!-- Vinyl Grooves -->
+                        <div class="w-[82%] h-[82%] rounded-full border border-white/10 flex items-center justify-center">
+                            <div class="w-[68%] h-[68%] rounded-full border border-white/10 flex items-center justify-center">
+                                <!-- Center Label -->
+                                <div class="w-20 h-20 rounded-full bg-gradient-to-br from-crimson-accent to-crimson-deep border-2 border-gold flex flex-col items-center justify-center text-center p-1">
+                                    <span class="font-script text-base text-gold-light leading-none">Nahanap</span>
+                                    <span class="font-script text-base text-cream leading-none">Kita</span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-crimson-deep border border-gold/60 mt-1"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Song Info + Equalizer -->
+                <div class="text-center mb-5">
+                    <div class="flex items-center justify-center gap-2 mb-1">
+                        <div id="songEq" class="hidden items-end gap-[3px] h-5">
+                            <span class="w-1 bg-gold rounded-full eq-bar-1"></span>
+                            <span class="w-1 bg-gold-light rounded-full eq-bar-2"></span>
+                            <span class="w-1 bg-gold rounded-full eq-bar-3"></span>
+                            <span class="w-1 bg-gold-light rounded-full eq-bar-4"></span>
+                        </div>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-cream">
+                            Nahanap Kita
+                        </h3>
+                    </div>
+                    <p id="songArtistLabel" class="font-body text-sm tracking-[0.18em] uppercase text-gold-light">
+                        Amiel Sol
+                    </p>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="w-full mb-6">
+                    <input id="progressSlider" type="range" min="0" max="100" value="0" class="song-slider w-full" oninput="seekAudio(this.value)"/>
+                    <div class="flex justify-between text-[11px] text-cream/65 mt-1.5 font-medium tabular-nums">
+                        <span id="currentTimeLabel">0:00</span>
+                        <span id="durationTimeLabel">0:30</span>
+                    </div>
+                </div>
+
+                <!-- Play/Pause & Discreet MP3 Attach -->
+                <div class="flex items-center gap-4">
+                    <button id="playToggleBtn" onclick="toggleSongPlayback()" class="w-16 h-16 rounded-full bg-gradient-to-br from-cream to-cream-warm text-crimson-deep shadow-[0_8px_24px_rgba(0,0,0,0.4),0_0_20px_rgba(230,184,92,0.3)] flex items-center justify-center hover:scale-105 active:scale-95 transition cursor-pointer" aria-label="Play or Pause">
+                        <svg id="playIcon" class="w-7 h-7 ml-1" viewBox="0 0 24 24" fill="currentColor">
+                            <polygon points="6,4 20,12 6,20"/>
+                        </svg>
+                        <svg id="pauseIcon" class="w-7 h-7 hidden" viewBox="0 0 24 24" fill="currentColor">
+                            <rect x="6" y="4" width="4.5" height="16" rx="1"/>
+                            <rect x="13.5" y="4" width="4.5" height="16" rx="1"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Discreet Audio Upload -->
+                <label class="mt-5 inline-flex items-center gap-2 text-[11px] tracking-wider uppercase text-cream/65 hover:text-gold-light transition cursor-pointer border border-cream/20 hover:border-gold/50 rounded-full px-3.5 py-1.5">
+                    <span>&#127925; Load MP3 of Nahanap Kita</span>
+                    <input type="file" accept="audio/*" class="hidden" onchange="handleMp3Upload(event)"/>
+                </label>
+
+<audio id="audioEl" loop preload="none"></audio>
+            </div>
+
+            <!-- Sweet Dedication Note -->
+            <p class="mt-6 text-center font-body text-sm text-cream/85 max-w-sm leading-relaxed italic">
+                &ldquo;Out of everyone in this world, I am so grateful I found you. Every time I hear this song, it reminds me of us.&rdquo;
+            </p>
+
+            <!-- Back Pill -->
+            <div class="mt-8">
+                <button onclick="navigateTo('hub')" class="back-pill px-9 py-2.5 rounded-full font-body font-bold text-xs tracking-[0.2em] uppercase cursor-pointer">
+                    BACK
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // =========================================================================
+        // 1. STRICT PASSCODE & STATE
+        // =========================================================================
+        const PASSCODE = "053026";
+        let enteredPin = "";
+        let currentView = "welcome";
+        let currentPolaroidIndex = 0;
+
+        // =========================================================================
+        // 2. VIEW NAVIGATION WITH SMOOTH FADE & SLIDE
+        // =========================================================================
+        function navigateTo(viewName) {
+            if (currentView === viewName) return;
+
+            const oldEl = document.getElementById(`view-${currentView}`);
+            const newEl = document.getElementById(`view-${viewName}`);
+
+            if (oldEl) {
+                oldEl.classList.remove("visible");
+                setTimeout(() => {
+                    oldEl.classList.remove("active");
+                }, 420);
+            }
+
+            setTimeout(() => {
+                newEl.classList.add("active");
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(() => {
+                        newEl.classList.add("visible");
+                    });
+                });
+                window.scrollTo({ top: 0, behavior: "smooth" });
+                currentView = viewName;
+                updateMiniMusicBadge();
+            }, 220);
+        }
+
+        function updateMiniMusicBadge() {
+            const badge = document.getElementById("miniMusicBadge");
+            if (isSongPlaying && currentView !== "song" && currentView !== "welcome") {
+                badge.classList.remove("hidden");
+                badge.classList.add("flex");
+            } else {
+                badge.classList.add("hidden");
+                badge.classList.remove("flex");
+            }
+        }
+
+        // =========================================================================
+        // 3. PASSCODE MODAL (KEYBOARD + ON-SCREEN NUMPAD)
+        // =========================================================================
+        function openPasscodeModal(e) {
+            spawnSparkles(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, 10);
+            document.getElementById("passcodeModal").classList.remove("hidden");
+            clearPin();
+        }
+
+        function closePasscodeModal() {
+            document.getElementById("passcodeModal").classList.add("hidden");
+        }
+
+        function pressDigit(d) {
+            if (enteredPin.length >= 6) return;
+            enteredPin += d;
+            updatePinDots();
+            if (enteredPin.length === 6) {
+                setTimeout(verifyPin, 140);
+            }
+        }
+
+        function backspacePin() {
+            enteredPin = enteredPin.slice(0, -1);
+            updatePinDots();
+            document.getElementById("passcodeError").style.opacity = "0";
+        }
+
+        function clearPin() {
+            enteredPin = "";
+            updatePinDots();
+            document.getElementById("passcodeError").style.opacity = "0";
+        }
+
+        function updatePinDots() {
+            const dots = document.querySelectorAll(".pin-dot");
+            dots.forEach((dot, idx) => {
+                if (idx < enteredPin.length) {
+                    dot.classList.add("bg-gold", "scale-110");
+                } else {
+                    dot.classList.remove("bg-gold", "scale-110");
+                }
+            });
+        }
+
+        function verifyPin() {
+            if (enteredPin === PASSCODE) {
+                const card = document.getElementById("passcodeCard");
+                const rect = card.getBoundingClientRect();
+                spawnSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2, 22);
+                closePasscodeModal();
+                navigateTo("hub");
+            } else {
+                const card = document.getElementById("passcodeCard");
+                document.getElementById("passcodeError").style.opacity = "1";
+                card.classList.remove("animate-shake");
+                void card.offsetWidth;
+                card.classList.add("animate-shake");
+                setTimeout(() => {
+                    enteredPin = "";
+                    updatePinDots();
+                }, 420);
+            }
+        }
+
+        // Physical Keyboard Support while modal is open
+        window.addEventListener("keydown", (e) => {
+            const modal = document.getElementById("passcodeModal");
+            if (modal.classList.contains("hidden")) return;
+            if (e.key >= "0" && e.key <= "9") pressDigit(e.key);
+            else if (e.key === "Backspace") backspacePin();
+            else if (e.key === "Escape") closePasscodeModal();
+        });
+
+        // =========================================================================
+        // 4. SPARKLE BURST EFFECT & FLOWER NOTE POP
+        // =========================================================================
+        function spawnSparkles(x, y, count = 12) {
+            const symbols = ["✨", "💛", "❤️", "⋆"];
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement("span");
+                el.className = "sparkle-particle";
+                el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                const angle = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+                const dist = 42 + Math.random() * 58;
+                el.style.left = `${x}px`;
+                el.style.top = `${y}px`;
+                el.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
+                el.style.setProperty("--dy", `${Math.sin(angle) * dist}px`);
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 900);
+            }
+        }
+
+        function popNote(el, e) {
+            el.classList.add("popped");
+            spawnSparkles(e.clientX, e.clientY, 6);
+            setTimeout(() => el.classList.remove("popped"), 500);
+        }
+
+        // =========================================================================
+        // 5. POLAROID PHOTO UPLOAD (Persisted in localStorage)
+        // =========================================================================
+        function triggerPhotoUpload(index) {
+            currentPolaroidIndex = index;
+            document.getElementById("polaroidFileInput").click();
+        }
+
+        function handlePolaroidFileSelected(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (ev) {
+                const dataUrl = ev.target.result;
+                applyPolaroidImage(currentPolaroidIndex, dataUrl);
+                try {
+                    localStorage.setItem(`xmas_polaroid_${currentPolaroidIndex}`, dataUrl);
+                } catch (err) {}
+            };
+            reader.readAsDataURL(file);
+            e.target.value = "";
+        }
+
+        function applyPolaroidImage(idx, src) {
+            const img = document.getElementById(`polaroid-img-${idx}`);
+            const placeholder = document.getElementById(`polaroid-placeholder-${idx}`);
+            if (!img || !placeholder) return;
+            img.src = src;
+            img.classList.remove("hidden");
+            placeholder.classList.add("hidden");
+        }
+
+        function loadSavedPolaroids() {
+            for (let i = 0; i < 3; i++) {
+                try {
+                    const saved = localStorage.getItem(`xmas_polaroid_${i}`);
+                    if (saved) applyPolaroidImage(i, saved);
+                } catch (err) {}
+            }
+        }
+
+        // =========================================================================
+        // 6. SONG PLAYER — MP3 ONLY, USER CONTROLLED
+        // =========================================================================
+        let isSongPlaying = false;
+        let hasCustomMp3 = false;
+        let currentMp3Url = null;
+
+        const songAudio = document.getElementById("audioEl");
+
+        function formatTime(sec) {
+            if (!Number.isFinite(sec) || sec < 0) sec = 0;
+            const m = Math.floor(sec / 60);
+            const s = Math.floor(sec % 60);
+            return `${m}:${s < 10 ? "0" : ""}${s}`;
+        }
+
+        function updateSongUI(playing) {
+            isSongPlaying = playing;
+
+            const playIcon = document.getElementById("playIcon");
+            const pauseIcon = document.getElementById("pauseIcon");
+            const eq = document.getElementById("songEq");
+
+            if (playIcon) playIcon.classList.toggle("hidden", playing);
+            if (pauseIcon) pauseIcon.classList.toggle("hidden", !playing);
+
+            if (eq) {
+                eq.classList.toggle("hidden", !playing);
+                eq.classList.toggle("flex", playing);
+            }
+
+            const button = document.getElementById("playToggleBtn");
+            if (button) {
+                button.setAttribute("aria-label", playing ? "Pause song" : "Play song");
+                button.setAttribute("title", playing ? "Pause song" : "Play song");
+            }
+
+            updateMiniMusicBadge();
+        }
+
+        async function startSong() {
+            const audio = document.getElementById("audioEl");
+
+            if (!hasCustomMp3 || !audio || !audio.src) {
+                document.getElementById("songArtistLabel").textContent =
+                    "Please load your Nahanap Kita MP3 first";
+                updateSongUI(false);
+                return;
+            }
+
+            try {
+                await audio.play();
+                updateSongUI(true);
+                document.getElementById("songArtistLabel").textContent =
+                    "Amiel Sol • Now Playing";
+            } catch (err) {
+                updateSongUI(false);
+                document.getElementById("songArtistLabel").textContent =
+                    "Couldn't play this file. Please choose a valid MP3.";
+                console.error("MP3 playback error:", err);
+            }
+        }
+
+        function pauseSong() {
+            const audio = document.getElementById("audioEl");
+            if (audio) audio.pause();
+            updateSongUI(false);
+        }
+
+        function toggleSongPlayback() {
+            const audio = document.getElementById("audioEl");
+            if (!audio) return;
+
+            if (isSongPlaying && !audio.paused) {
+                pauseSong();
+            } else {
+                startSong();
+            }
+        }
+
+        function handleMp3Upload(e) {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+
+            const audio = document.getElementById("audioEl");
+            if (!audio) return;
+
+            pauseSong();
+
+            if (currentMp3Url) {
+                URL.revokeObjectURL(currentMp3Url);
+            }
+
+            currentMp3Url = URL.createObjectURL(file);
+            audio.src = currentMp3Url;
+            audio.load();
+            hasCustomMp3 = true;
+
+            document.getElementById("songArtistLabel").textContent =
+                "MP3 loaded • Press Play when ready";
+
+            document.getElementById("currentTimeLabel").textContent = "0:00";
+            document.getElementById("durationTimeLabel").textContent = "0:00";
+            document.getElementById("progressSlider").value = 0;
+
+            // Allow selecting the same file again later.
+            e.target.value = "";
+        }
+
+        function seekAudio(val) {
+            const audio = document.getElementById("audioEl");
+            if (!audio || !hasCustomMp3 || !Number.isFinite(audio.duration)) return;
+            audio.currentTime = (Number(val) / 100) * audio.duration;
+        }
+
+        // Keep the progress bar and labels synchronized with the actual MP3.
+        document.addEventListener("DOMContentLoaded", () => {
+            const audio = document.getElementById("audioEl");
+            if (!audio) return;
+
+            audio.addEventListener("loadedmetadata", () => {
+                document.getElementById("durationTimeLabel").textContent =
+                    formatTime(audio.duration);
+            });
+
+            audio.addEventListener("timeupdate", () => {
+                if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
+                document.getElementById("progressSlider").value =
+                    (audio.currentTime / audio.duration) * 100;
+                document.getElementById("currentTimeLabel").textContent =
+                    formatTime(audio.currentTime);
+            });
+
+            audio.addEventListener("play", () => updateSongUI(true));
+            audio.addEventListener("pause", () => updateSongUI(false));
+
+            audio.addEventListener("error", () => {
+                updateSongUI(false);
+                document.getElementById("songArtistLabel").textContent =
+                    "This audio file could not be read. Please try another MP3.";
+            });
+
+            audio.addEventListener("ended", () => updateSongUI(false));
+        });
+
+        // =========================================================================
+        // 7. GENTLE FALLING SNOW CANVAS
+        // =========================================================================
+        function initSnow() {
+            const canvas = document.getElementById("snowCanvas");
+            const ctx = canvas.getContext("2d");
+            let w = (canvas.width = window.innerWidth);
+            let h = (canvas.height = window.innerHeight);
+
+            const flakes = Array.from({ length: 55 }, () => ({
+                x: Math.random() * w,
+                y: Math.random() * h,
+                r: Math.random() * 2.2 + 0.8,
+                vy: Math.random() * 0.65 + 0.25,
+                vx: Math.random() * 0.3 - 0.15,
+                alpha: Math.random() * 0.55 + 0.2
+            }));
+
+            window.addEventListener("resize", () => {
+                w = canvas.width = window.innerWidth;
+                h = canvas.height = window.innerHeight;
+            });
+
+            function render() {
+                ctx.clearRect(0, 0, w, h);
+                for (const f of flakes) {
+                    ctx.beginPath();
+                    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(253, 246, 236, ${f.alpha})`;
+                    ctx.fill();
+                    f.y += f.vy;
+                    f.x += f.vx;
+                    if (f.y > h + 5) {
+                        f.y = -5;
+                        f.x = Math.random() * w;
+                    }
+                    if (f.x > w + 5) f.x = -5;
+                    if (f.x < -5) f.x = w + 5;
+                }
+                requestAnimationFrame(render);
+            }
+            render();
+        }
+
+
+        window.onload = function () {
+            initSnow();
+            loadSavedPolaroids();
+        };
+    </script>
+</body>
+</html>
